@@ -57,6 +57,8 @@ function linkPreviewHtml(ogData) {
 }
 
 function linkPreviewPlugin(md, options) {
+  const renderPreview = (options && options.renderPreview) || linkPreviewHtml;
+
   // Remember old renderer, if overriden, or proxy to default renderer
   const defaultRender =
     md.renderer.rules.link_open ||
@@ -93,7 +95,7 @@ function linkPreviewPlugin(md, options) {
       const url = getHref(tokens, idx);
       const ogData = getOgData(url);
 
-      return linkPreviewHtml(ogData);
+      return renderPreview(ogData);
     } else {
       // pass token to default renderer.
       return defaultRender(tokens, idx, options, env, self);
