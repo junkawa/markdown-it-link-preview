@@ -32,6 +32,19 @@ result
 */
 ```
 
+## Custom preview HTML
+
+Pass a `renderPreview` function to replace the default widget. It receives
+the page metadata and returns HTML. Escape any values taken from the page.
+
+```js
+md.use(linkPreview, {
+  renderPreview(data) {
+    return `<strong>${md.utils.escapeHtml(data.title || data.url)}</strong>`;
+  },
+});
+```
+
 ## Syntax
 
 ``` Markdown
